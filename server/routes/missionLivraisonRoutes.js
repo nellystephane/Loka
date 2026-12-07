@@ -1,0 +1,15 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
+const c = require('../controllers/missionLivraisonController');
+router.post('/', auth, c.creer);
+router.get('/miennes', auth, c.mine);
+router.post('/:id/rattacher', auth, c.rattacher);
+router.put('/:id/affecter', auth, c.affecter);
+router.put('/:id/repondre-agence', auth, c.repondreAgence);
+router.put('/:id/affecter-livreur', auth, c.affecterLivreurAgence);
+router.put('/:id/accepter', auth, c.accepter);
+router.put('/:id/refuser', auth, c.refuser);
+router.put('/:id/arrets/:stopId/valider', auth, c.validerArret);
+router.put('/:id/annuler', auth, c.annuler);
+module.exports = router;

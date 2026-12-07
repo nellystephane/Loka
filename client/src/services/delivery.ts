@@ -1,0 +1,41 @@
+import { API_BASE } from './apiConfig';
+async function request<T>(path: string, options: RequestInit = {}, fallback = 'Impossible de communiquer avec Loka.') { const r=await fetch(`${API_BASE}${path}`,options); const b=await r.json().catch(()=>({})); if(!r.ok) throw new Error(b.message||fallback); return b as T; }
+const auth=(token:string)=>({ 'Content-Type':'application/json', Authorization:`Bearer ${token}` });
+export const getMyDeliveries=(token:string)=>request<any[]>('/api/demandes-livraison/mes-livraisons',{headers:{Authorization:`Bearer ${token}`}},'Impossible de charger vos livraisons.');
+export const getMyDeliveryRequests=(token:string)=>request<any[]>('/api/demandes-livraison/mes-demandes',{headers:{Authorization:`Bearer ${token}`}},'Impossible de charger les demandes de livraison.');
+export const getDelivery=(id:string,token:string)=>request<any>(`/api/demandes-livraison/${encodeURIComponent(id)}`,{headers:{Authorization:`Bearer ${token}`}},'Livraison introuvable.');
+export const acceptDelivery=(id:string,token:string)=>request<any>(`/api/demandes-livraison/${id}/accepter`,{method:'PUT',headers:auth(token)},'Impossible d’accepter la livraison.');
+export const updateDeliveryStatus=(id:string,statut:string,token:string)=>request<any>(`/api/demandes-livraison/${id}/statut`,{method:'PUT',headers:auth(token),body:JSON.stringify({statut})},'Impossible de mettre à jour la livraison.');
+export const validatePickup=(id:string,code:string,token:string)=>request<any>(`/api/demandes-livraison/${id}/recuperation`,{method:'PUT',headers:auth(token),body:JSON.stringify({code})},'Code de récupération invalide.');
+export const validateDelivery=(id:string,code:string,token:string,confirmation?:{confirmerPaiementEspeces?:boolean;montantEncaisse?:number})=>request<any>(`/api/demandes-livraison/${id}/livraison`,{method:'PUT',headers:auth(token),body:JSON.stringify({code,...confirmation})},'Code de remise invalide.');
+
+export const getAgencyProfile=(token:string)=>request<any>('/api/agences-livraison/moi',{headers:{Authorization:`Bearer ${token}`}},'Impossible de charger l’agence.');
+export const getAgencyRequests=(token:string)=>request<any[]>('/api/agences-livraison/moi/demandes',{headers:{Authorization:`Bearer ${token}`}},'Impossible de charger les missions de l’agence.');
+export const assignAgencyCourier=(id:string,livreurId:string,token:string)=>request<any>(`/api/agences-livraison/moi/demandes/${id}/affecter`,{method:'PUT',headers:auth(token),body:JSON.stringify({livreurId})},'Impossible d’affecter ce livreur.');
+
+export const confirmDeliveryTariff=(id:string,data:{montant:number;priseEnCharge:string;montantClient?:number},token:string)=>request<any>(`/api/demandes-livraison/${id}/tarif/confirmer`,{method:'PUT',headers:auth(token),body:JSON.stringify(data)},'Impossible de confirmer le tarif.');
+export const getAgencyInvitations=(token:string)=>request<any[]>('/api/agences-livraison/invitations/miennes',{headers:{Authorization:`Bearer ${token}`}},'Impossible de charger les invitations.');
+export const respondAgencyInvitation=(agenceId:string,decision:'acceptee'|'refusee',token:string)=>request<any>('/api/agences-livraison/invitations/repondre',{method:'POST',headers:auth(token),body:JSON.stringify({agenceId,decision})},'Impossible de répondre à l’invitation.');
+export const getCourierDirectory=(ville:string)=>request<any[]>(`/api/livreurs?ville=${encodeURIComponent(ville)}`,{},'Impossible de charger l’annuaire des livreurs.');
+export const inviteAgencyCourier=(livreurId:string,token:string)=>request<any>('/api/agences-livraison/moi/livreurs',{method:'POST',headers:auth(token),body:JSON.stringify({livreurId})},'Impossible d’envoyer l’invitation.');
+export const acceptDeliveryAssignment=(id:string,token:string)=>request<any>(`/api/demandes-livraison/${id}/accepter-affectation`,{method:'PUT',headers:auth(token)},'Impossible d’accepter cette affectation.');
+export const declineDeliveryAssignment=(id:string,token:string,raison='Indisponible')=>request<any>(`/api/demandes-livraison/${id}/refuser-affectation`,{method:'PUT',headers:auth(token),body:JSON.stringify({raison})},'Impossible de refuser cette affectation.');
+export const respondAgencyMission=(id:string,decision:'acceptee'|'refusee',token:string)=>request<any>(`/api/agences-livraison/moi/demandes/${id}/repondre`,{method:'PUT',headers:auth(token),body:JSON.stringify({decision})},'Impossible de répondre à la mission.');
+export const cancelDelivery=(id:string,raison:string,token:string)=>request<any>(`/api/demandes-livraison/${id}/statut`,{method:'PUT',headers:auth(token),body:JSON.stringify({statut:'annulée',raison})},'Impossible d’annuler la livraison.');
+export const getMyCourierProfile=(token:string)=>request<any>('/api/livreurs/moi',{headers:{Authorization:`Bearer ${token}`}},'Profil livreur introuvable.');
+export const updateMyCourierProfile=(data:Record<string,unknown>,token:string)=>request<any>('/api/livreurs/moi',{method:'PUT',headers:auth(token),body:JSON.stringify(data)},'Impossible de mettre à jour le profil livreur.');
+export const updateAgencyProfile=(data:Record<string,unknown>,token:string)=>request<any>('/api/agences-livraison/moi',{method:'PUT',headers:auth(token),body:JSON.stringify(data)},'Impossible de mettre à jour l’agence.');
+export const assignDelivery=(id:string,data:{livreurId?:string;agenceId?:string;type?:string},token:string)=>request<any>(`/api/demandes-livraison/${id}/assigner`,{method:'PUT',headers:auth(token),body:JSON.stringify(data)},'Impossible d’affecter cette livraison.');
+export const getAgencyDirectory=()=>request<any>('/api/agences-livraison/annuaire',{},'Impossible de charger les agences.');
+
+// Missions groupées : le serveur construit les arrêts depuis les commandes liées.
+export const getGroupMissions=(token:string)=>request<any[]>('/api/missions-livraison/miennes',{headers:{Authorization:`Bearer ${token}`}},'Impossible de charger les missions groupées.');
+export const createGroupMission=(token:string)=>request<any>('/api/missions-livraison',{method:'POST',headers:auth(token),body:JSON.stringify({stops:[]})},'Impossible de créer la mission groupée.');
+export const attachDeliveryToGroup=(missionId:string,demandeId:string,token:string)=>request<any>(`/api/missions-livraison/${missionId}/rattacher`,{method:'POST',headers:auth(token),body:JSON.stringify({demandeId})},'Impossible d’ajouter cette livraison à la mission.');
+export const assignGroupMission=(missionId:string,data:{livreurId?:string;agenceId?:string},token:string)=>request<any>(`/api/missions-livraison/${missionId}/affecter`,{method:'PUT',headers:auth(token),body:JSON.stringify(data)},'Impossible de proposer cette mission groupée.');
+export const cancelGroupMission=(missionId:string,raison:string,token:string)=>request<any>(`/api/missions-livraison/${missionId}/annuler`,{method:'PUT',headers:auth(token),body:JSON.stringify({raison})},'Impossible d’annuler la mission groupée.');
+export const respondGroupAgency=(missionId:string,decision:'acceptee'|'refusee',token:string)=>request<any>(`/api/missions-livraison/${missionId}/repondre-agence`,{method:'PUT',headers:auth(token),body:JSON.stringify({decision})},'Impossible de répondre à la mission groupée.');
+export const assignGroupCourier=(missionId:string,livreurId:string,token:string)=>request<any>(`/api/missions-livraison/${missionId}/affecter-livreur`,{method:'PUT',headers:auth(token),body:JSON.stringify({livreurId})},'Impossible d’affecter le livreur à la mission groupée.');
+export const acceptGroupMission=(missionId:string,token:string)=>request<any>(`/api/missions-livraison/${missionId}/accepter`,{method:'PUT',headers:auth(token)},'Impossible d’accepter la mission groupée.');
+export const declineGroupMission=(missionId:string,token:string)=>request<any>(`/api/missions-livraison/${missionId}/refuser`,{method:'PUT',headers:auth(token)},'Impossible de refuser la mission groupée.');
+export const validateGroupStop=(missionId:string,stopId:string,code:string,token:string,confirmation?:{confirmerPaiementEspeces?:boolean;montantEncaisse?:number})=>request<any>(`/api/missions-livraison/${missionId}/arrets/${stopId}/valider`,{method:'PUT',headers:auth(token),body:JSON.stringify({code,...confirmation})},'Impossible de valider cet arrêt.');
