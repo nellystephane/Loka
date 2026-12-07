@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ArrowRight, MapPin, MessageCircle, Share2, ShoppingBag, Sparkles } from 'lucide-react';
+import { ArrowRight, Heart, MapPin, MessageCircle, Share2, ShoppingBag, Sparkles } from 'lucide-react';
 import { publicItems } from '../../data/demo';
 import { buildBoutiqueProducts } from './boutiqueProductData';
 import { StorefrontProductQuickView, type StorefrontProduct } from './StorefrontProductQuickView';

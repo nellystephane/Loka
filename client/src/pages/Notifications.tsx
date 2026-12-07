@@ -1,5 +1,23 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Bell, CheckCheck, RefreshCw } from 'lucide-react';
+
+const icons: Record<string, string> = {
+  nouveau_message: 'Nouveau message', piece_jointe: 'Pièce jointe', nouvelle_commande: 'Nouvelle commande',
+  statut_commande: 'Mise à jour de commande', offre: 'Nouvelle offre', offre_refusee: 'Offre refusée',
+  offre_livraison: 'Offre de livraison', offre_livraison_contre_proposition: 'Contre-proposition de livraison',
+  offre_livraison_refusee: 'Offre de livraison refusée', offre_livraison_acceptee: 'Offre de livraison acceptée',
+  paiement_echoue: 'Paiement échoué', nouvelle_reservation: 'Nouvelle réservation', statut_reservation: 'Mise à jour de réservation',
+  demande_livraison_acceptee: 'Livraison acceptée', nouvelle_livraison: 'Nouvelle livraison', statut_livraison: 'Mise à jour de livraison',
+  nouvel_avis: 'Nouvel avis', paiement_confirme: 'Paiement confirmé', demande_evaluation: 'Évaluation demandée',
+  nouvelle_evaluation_livreur: 'Nouvelle évaluation livreur', compte_suspendu: 'Compte suspendu', compte_reactive: 'Compte réactivé',
+  litige_traite: 'Litige traité', payout_verse: 'Versement effectué', mission_groupee_proposee: 'Mission groupée proposée',
+  mission_groupee_agence: 'Mission groupée proposée à l’agence', statut_livraison_groupee: 'Mise à jour de livraison',
+  paiement_especes_confirme: 'Paiement en espèces confirmé', nouvelle_mission_livraison: 'Nouvelle mission de livraison',
+  nouvelle_commande_especes: 'Nouvelle commande — paiement à la livraison', commande_confirmee: 'Commande confirmée',
+  paiement_livraison: 'Paiement de livraison confirmé', paiement_livraison_echoue: 'Paiement de livraison échoué',
+  invitation_agence: 'Invitation d’agence', affectation_livraison: 'Mission proposée par votre agence',
+  mission_agence_reponse: 'Réponse de l’agence', reservation_confirmee: 'Réservation confirmée', reservation_payee: 'Réservation payée'
+};
 import { API_BASE } from '../services/apiConfig';
 import { appPath } from '../utils/navigation';
 async function api(path:string,token:string,method='GET'){const r=await fetch(API_BASE+path,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'}});const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(b.message||'Action impossible.');return b;}

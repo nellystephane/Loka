@@ -76,3 +76,9 @@
 - Ajout de l'API authentifiée `POST /api/favoris/fusion` avec validation des références et compatibilité du champ historique `User.favoris`.
 - Refonte de `/pro/parametres` : séparation compte personnel / espace actif et formulaires différenciés boutique, restaurant, hôtel, livreur et agence.
 - Ajout des contacts et horaires persistés pour boutique, des contacts persistés pour restaurant, et validations serveur partagées pour horaires et coordonnées.
+
+## 2026-12-07 — Chantier 11 : corrections du build frontend
+- Ajout des imports `Heart` manquants dans les templates boutique Float Form et Orbit Glass.
+- Suppression des fonctions de fusion des favoris dupliquées par erreur dans `ForgotPasswordPage` ; elles restent dans `AuthPage`.
+- Ajout des libellés de secours pour les types de notifications dans `NotificationsPage`.
+- Build relancé mais bloqué avant le typecheck par l'absence des dépendances Vite (`vite/client`, `vite`, `@vitejs/plugin-react`) ; tentative d'installation npm expirée. Voir `docs/chantiers/CHANTIER_11_CORRECTIONS_BUILD_2026-12-07.md`.
