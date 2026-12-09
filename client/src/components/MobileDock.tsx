@@ -1,8 +1,7 @@
-import type { ComponentType } from 'react';
-import { Search } from 'lucide-react';
+import { Search, type LucideIcon } from 'lucide-react';
 import { appPath, navigate } from '../utils/navigation';
 
-export type DockItem = { key: string; label: string; icon: ComponentType<{ size?: number }>; href?: string; active: boolean; onClick?: () => void };
+export type DockItem = { key: string; label: string; icon: LucideIcon; href?: string; active: boolean; onClick?: () => void };
 
 /** Navigation mobile : pilule flottante (l'élément actif affiche son libellé) + bouton rond de recherche. */
 export function MobileDock({ items, showSearch = true }: { items: DockItem[]; showSearch?: boolean }) {
