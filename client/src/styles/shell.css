@@ -1,0 +1,161 @@
+/* Loka : coque de navigation, cards, carrousel d'accueil. Chargé en dernier, thème clair et sombre via les tokens. */
+:root{--loka-glass:color-mix(in srgb,var(--pc-surface) 82%,transparent);--loka-glass-border:color-mix(in srgb,var(--pc-ink) 10%,transparent)}
+[data-theme="dark"]{--loka-glass:color-mix(in srgb,var(--pc-surface) 78%,transparent)}
+body{background:var(--pc-bg)}
+.public-layout{overflow-x:clip;background:var(--pc-bg)}
+
+/* ---------- Pastilles ---------- */
+.loka-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.3;color:#fff;background:rgba(20,20,22,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loka-chip-accent{background:var(--pc-blue);border-color:transparent}
+.loka-more{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:650;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .18s ease}
+
+/* ---------- Cards ---------- */
+.loka-card{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:4/5;min-height:300px;background:var(--pc-surface-2);border:1px solid var(--pc-border);box-shadow:var(--pc-shadow-sm);isolation:isolate;transition:transform .2s ease,box-shadow .2s ease}
+.loka-card:hover{transform:translateY(-2px);box-shadow:var(--pc-shadow-md)}
+.loka-card:hover .loka-more,.loka-card-link:focus-visible .loka-more{background:rgba(255,255,255,.28)}
+.loka-card.is-button{cursor:pointer}
+.loka-card-link{position:absolute;inset:0;display:block;color:#fff;text-decoration:none}
+.loka-card-link:focus-visible,.loka-card.is-button:focus-visible{outline:2px solid var(--pc-blue);outline-offset:3px}
+.loka-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.loka-card-ph{display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--card-signature,var(--pc-blue)) 30%,var(--pc-surface)),var(--pc-surface-2));color:color-mix(in srgb,var(--card-signature,var(--pc-blue)) 70%,var(--pc-ink));font-size:64px;font-weight:800}
+.loka-card-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 30%,rgba(0,0,0,.82) 100%)}
+.loka-card-top{position:absolute;top:14px;left:14px;right:60px;display:flex;gap:6px;flex-wrap:wrap}
+.loka-card-fav{position:absolute;top:10px;right:10px;z-index:2}
+.loka-card-fav .loka-favorite-button{background:rgba(20,20,22,.38);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.loka-card-bottom{position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;flex-direction:column;gap:6px;color:#fff}
+.loka-card-bottom h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.loka-card-bottom p{margin:0;font-size:13px;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.loka-card-chips{display:flex;gap:6px;flex-wrap:wrap}
+.loka-card-chips>*{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:650;color:#fff;background:rgba(20,20,22,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:100%}
+.loka-card-chips>.status-open{background:rgba(48,209,88,.36)}
+.loka-card-chips>.status-closed{background:rgba(255,69,58,.4)}
+.loka-card-chips del{opacity:.7;margin-left:6px}
+.discovery-rail{grid-auto-columns:minmax(240px,270px);align-items:stretch}
+.discovery-rail>.loka-card{height:auto}
+@media(max-width:760px){.discovery-rail{grid-auto-columns:minmax(220px,72vw)}.loka-card{border-radius:22px}}
+
+/* ---------- Carrousel d'accueil (pleine largeur) ---------- */
+.hero-carousel{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:var(--pc-surface-2);margin-bottom:28px}
+.hero-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.hero-slide{position:relative;flex:0 0 100%;min-height:clamp(280px,42vw,460px);display:flex;align-items:flex-end;color:#fff;text-decoration:none;isolation:isolate;background:linear-gradient(120deg,#0a4fb5,var(--pc-blue) 60%,#4aa3ff)}
+.hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-slide-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.1) 70%)}
+.hero-slide.has-image .hero-slide-shade{background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%)}
+.hero-slide-copy{width:min(1320px,100%);margin:0 auto;padding:clamp(22px,4vw,56px) clamp(18px,5vw,72px);display:grid;gap:10px;justify-items:start}
+.hero-slide-copy h2{margin:0;font-size:clamp(26px,4.4vw,48px);line-height:1.08;letter-spacing:-.025em;max-width:18ch}
+.hero-slide-copy p{margin:0;max-width:52ch;opacity:.9;font-size:clamp(14px,1.6vw,17px)}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,22,.32);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-arrow.prev{left:16px}.hero-arrow.next{right:16px}
+.hero-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px}
+.hero-dots button{width:7px;height:7px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:width .25s ease,background .25s ease}
+.hero-dots button.active{width:22px;background:#fff}
+@media(max-width:760px){.hero-arrow{display:none}.hero-dots{bottom:10px}}
+@media(prefers-reduced-motion:reduce){.hero-track{transition:none}}
+
+/* ---------- Recherche globale ---------- */
+.global-search{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;background:var(--pc-surface);border:1px solid var(--pc-border);color:var(--pc-soft);min-width:0;flex:1 1 320px;max-width:560px;transition:border-color .16s ease,box-shadow .16s ease}
+.global-search:focus-within{border-color:var(--pc-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc-blue) 18%,transparent)}
+.global-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--pc-ink);font:inherit;font-size:14px}
+.global-search input::-webkit-search-cancel-button{display:none}
+
+/* ---------- Boutons ---------- */
+.loka-icon-btn{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--pc-border);background:var(--pc-surface);color:var(--pc-ink);cursor:pointer;flex:none}
+.loka-btn-soft,.loka-btn-primary{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid var(--pc-border)}
+.loka-btn-soft{background:var(--pc-surface);color:var(--pc-ink)}
+.loka-btn-primary{background:var(--pc-blue);color:#fff;border-color:transparent}
+
+/* ---------- En-tête public ---------- */
+.loka-public-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;height:72px;padding:0 max(18px,calc((100vw - 1320px)/2));background:color-mix(in srgb,var(--pc-bg) 78%,transparent);border-bottom:1px solid var(--pc-border);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.loka-brand{display:flex;align-items:center;gap:10px;color:var(--pc-ink);text-decoration:none;font-size:19px;flex:none}
+.loka-brand .brand-mark{width:36px;height:36px;border-radius:12px;background:var(--pc-blue);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:none}
+.loka-public-links{display:flex;gap:clamp(12px,1.6vw,22px);font-size:13px;font-weight:600;color:var(--pc-mid);flex:none}
+.loka-public-links a{color:inherit;text-decoration:none}
+.loka-public-links a:hover{color:var(--pc-blue)}
+.loka-public-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex:none}
+@media(max-width:1100px){.loka-public-links{display:none}}
+@media(max-width:760px){.loka-public-header{height:60px;padding:0 16px;gap:10px}.loka-header-search,.loka-btn-primary,.loka-public-actions .loka-btn-soft{display:none}.loka-public-actions{margin-left:auto}.public-layout{padding-bottom:96px}}
+
+/* ---------- Coque connectée : menu à rail (ordinateur) ---------- */
+.loka-shell{min-height:100vh;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;background:var(--pc-bg)}
+.loka-side{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);margin:12px 0 12px 12px;width:268px;display:flex;flex-direction:column;gap:14px;padding:16px 12px;border-radius:30px;background:var(--loka-glass);border:1px solid var(--loka-glass-border);box-shadow:var(--pc-shadow-md);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:width .22s ease;overflow:hidden}
+.loka-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;min-height:44px}
+.loka-side-nav{display:grid;gap:4px;align-content:start;flex:1;overflow-y:auto;scrollbar-width:none}
+.loka-side-foot{display:grid;gap:4px;padding-top:10px;border-top:1px solid var(--pc-border)}
+.loka-side-link{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 14px;border-radius:999px;color:var(--pc-mid);font-size:14px;font-weight:550;text-decoration:none;background:transparent;border:0;cursor:pointer;text-align:left;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.loka-side-link svg{flex:none}
+.loka-side-link:hover{background:color-mix(in srgb,var(--pc-ink) 6%,transparent)}
+.loka-side-link.active{background:var(--pc-ink);color:var(--pc-surface);font-weight:650}
+.loka-shell.is-collapsed .loka-side{width:72px}
+.loka-shell.is-collapsed .loka-side-link{justify-content:center;padding:0;width:46px;margin:0 auto}
+.loka-shell.is-collapsed .loka-side-link span,.loka-shell.is-collapsed .loka-brand strong{display:none}
+.loka-shell.is-collapsed .loka-side-head{flex-direction:column;padding:0}
+.loka-main{min-width:0;padding:0 clamp(16px,2.4vw,36px) 48px}
+.loka-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;min-height:80px;background:color-mix(in srgb,var(--pc-bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.loka-topbar-title{min-width:0;flex:none}
+.loka-topbar-title h1{margin:0;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em}
+.loka-topbar-title .eyebrow{margin:0 0 2px;font-size:11px;font-weight:650;color:var(--pc-soft);text-transform:uppercase;letter-spacing:.06em}
+.loka-topbar .loka-header-search{margin:0 auto}
+.loka-topbar-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex:none}
+@media(max-width:1180px){.loka-topbar .loka-header-search{display:none}}
+
+/* ---------- Navigation mobile : pilule flottante + bouton de recherche ---------- */
+.loka-dock{display:none}
+@media(max-width:860px){
+  .loka-shell{display:block}
+  .loka-side{display:none}
+  .loka-main{padding:0 16px 104px}
+  .loka-topbar{min-height:64px;gap:10px}
+  .loka-topbar .loka-header-search,.loka-topbar-actions .loka-btn-soft,.loka-topbar-theme,.loka-topbar-title .eyebrow{display:none}
+  .loka-dock{position:fixed;z-index:60;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:10px;padding:0 14px;pointer-events:none}
+  .loka-dock>*{pointer-events:auto}
+  .loka-dock-pill{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:var(--loka-glass);border:1px solid var(--loka-glass-border);box-shadow:0 12px 34px rgba(20,20,30,.16),inset 0 1px 0 rgba(255,255,255,.5);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);max-width:calc(100vw - 100px)}
+  .loka-dock-item{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;min-width:46px;padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--pc-soft);text-decoration:none;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s ease,color .2s ease}
+  .loka-dock-item.active{background:color-mix(in srgb,var(--pc-ink) 9%,transparent);color:var(--pc-ink)}
+  .loka-dock-item span{white-space:nowrap}
+  .loka-dock-search{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:var(--pc-blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px color-mix(in srgb,var(--pc-blue) 42%,transparent)}
+  .mobile-more-menu{bottom:96px}
+}
+@media(max-width:380px){.loka-dock-item{padding:0 10px;min-width:42px}.loka-dock-item span{display:none}}
+
+/* ---------- Grand modal (dépôt d'annonce, produit, plat, chambre…) ---------- */
+.lm-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(10,12,18,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:lm-fade .18s ease both}
+.lm{width:min(1040px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:30px;background:var(--pc-surface);color:var(--pc-ink);border:1px solid var(--pc-border);box-shadow:0 30px 90px rgba(0,0,0,.28);overflow:hidden;animation:lm-in .24s cubic-bezier(.2,.75,.25,1) both}
+.lm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--pc-border);flex:none}
+.lm-head h2{margin:0;font-size:19px;letter-spacing:-.01em}
+.lm-body{overflow-y:auto;padding:22px;min-height:0}
+.lm-body>main,.lm-body>.catalog-manager-page,.lm-body>.professional-page{margin:0;padding:0;max-width:none;width:100%;min-height:0}
+.lm-body .publish-page{padding:0;margin:0;max-width:none}
+.lm-body .publish-back{display:none}
+@keyframes lm-fade{from{opacity:0}to{opacity:1}}
+@keyframes lm-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:760px){.lm-overlay{padding:0;place-items:end stretch}.lm{max-height:94vh;border-radius:26px 26px 0 0;width:100%}.lm-body{padding:16px}}
+@media(prefers-reduced-motion:reduce){.lm,.lm-overlay{animation:none}}
+.modal.modal-lg{width:min(960px,100%);max-height:calc(100vh - 48px)}
+
+/* ── Catalogue professionnel : liste, actions ── */
+.catalog-list-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.catalog-rows{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.catalog-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;background:var(--pc-surface);border:1px solid var(--pc-border);border-radius:var(--pc-radius-md)}
+.catalog-row.is-off .catalog-row-media,.catalog-row.is-off .catalog-row-main strong{opacity:.55}
+.catalog-row-media{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--pc-surface-2);display:grid;place-items:center;color:var(--pc-soft);font-weight:700}
+.catalog-row-media img{width:100%;height:100%;object-fit:cover}
+.catalog-row-main{display:grid;gap:3px;min-width:0}
+.catalog-row-main strong{font-size:14px;color:var(--pc-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catalog-row-main span{font-size:12px;color:var(--pc-soft)}
+.catalog-row-main em{font-style:normal;font-size:11px;font-weight:700;width:max-content}
+.catalog-row-main .tag-on{color:var(--pc-green)}.catalog-row-main .tag-off{color:var(--pc-amber)}
+.catalog-row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.catalog-row-actions button,.catalog-link-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--pc-border);background:var(--pc-surface-2);color:var(--pc-ink);border-radius:10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.catalog-row-actions button:hover{border-color:var(--pc-blue)}
+.catalog-row-actions button.danger{color:var(--pc-red)}
+.catalog-row-actions.confirm span{font-size:12px;color:var(--pc-mid)}
+.catalog-link-btn{margin-left:8px;padding:4px 10px}
+.catalog-empty{margin-top:18px;padding:36px 20px;text-align:center;border:1px dashed var(--pc-border);border-radius:var(--pc-radius-md);color:var(--pc-soft);display:grid;gap:14px;justify-items:center}
+.catalog-skeleton{display:grid;gap:10px;margin-top:18px}.catalog-skeleton span{height:88px;border-radius:var(--pc-radius-md);background:linear-gradient(90deg,var(--pc-surface-2),var(--pc-surface),var(--pc-surface-2));background-size:200% 100%;animation:catalogShimmer 1.4s linear infinite}
+@keyframes catalogShimmer{to{background-position:-200% 0}}
+.catalog-inline-add{display:flex;gap:8px;margin:0 0 12px}.catalog-inline-add input{flex:1}
+@media(max-width:640px){.catalog-row{grid-template-columns:52px minmax(0,1fr)}.catalog-row-media{width:52px;height:52px}.catalog-row-actions{grid-column:1/-1;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.catalog-skeleton span{animation:none}}
+
+.loka-server-status{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:90;max-width:min(92vw,520px);padding:10px 16px;border-radius:999px;background:var(--pc-ink);color:var(--pc-bg);font-size:12px;font-weight:600;box-shadow:var(--pc-shadow-md);text-align:center}
+@media(min-width:900px){.loka-server-status{bottom:24px}}

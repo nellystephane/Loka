@@ -11,9 +11,9 @@ function usePresence(open:boolean, duration=180){
  return {mounted,closing};
 }
 
-export function Modal({ open, title, children, onClose, footer }: { open: boolean; title: string; children: ReactNode; onClose: () => void; footer?: ReactNode }) {
+export function Modal({ open, title, children, onClose, footer, size = 'md' }: { open: boolean; title: string; children: ReactNode; onClose: () => void; footer?: ReactNode; size?: 'md' | 'lg' }) {
  const {mounted,closing}=usePresence(open);if(!mounted)return null;
- return <div className={`overlay ${closing?'is-closing':''}`} role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}><section className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header className="modal-header"><h2 id="modal-title">{title}</h2><IconButton label="Fermer" onClick={onClose}><X size={19} /></IconButton></header><div className="modal-body">{children}</div>{footer && <footer className="modal-footer">{footer}</footer>}</section></div>
+ return <div className={`overlay ${closing?'is-closing':''}`} role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}><section className={size === 'lg' ? 'modal modal-lg' : 'modal'} role="dialog" aria-modal="true" aria-labelledby="modal-title"><header className="modal-header"><h2 id="modal-title">{title}</h2><IconButton label="Fermer" onClick={onClose}><X size={19} /></IconButton></header><div className="modal-body">{children}</div>{footer && <footer className="modal-footer">{footer}</footer>}</section></div>
 }
 
 export function Sheet({ open, title, children, onClose }: { open: boolean; title: string; children: ReactNode; onClose: () => void }) {

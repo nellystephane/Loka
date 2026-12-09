@@ -169,7 +169,20 @@ const getProduits = async (req, res) => {
   }
 };
 
+// ─── Mes produits (tous statuts, propriétaire uniquement) ───
+// GET /api/produits/moi
+const getMesProduits = async (req, res) => {
+  try {
+    const produits = await Produit.find({ createur: req.user._id }).sort({ createdAt: -1 });
+    res.json({ produits });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Impossible de charger vos produits.' });
+  }
+};
+
 module.exports = {
+  getMesProduits,
   createProduit,
   updateProduit,
   deleteProduit,

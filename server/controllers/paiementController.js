@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Paiement = require('../models/Paiement');
 const { creerNotification } = require('../utils/notifier');
 const Annonce = require('../models/Annonce');
@@ -113,7 +114,7 @@ const getOffresPro = async (req, res) => {
 // POST /api/paiements/pro
 const createPaiementPro = async (req, res) => {
   try {
-    const { type, espaceType, methode, operateur, numeroTransaction } = req.body;
+    const { type, espaceType, espaceId, methode, operateur, numeroTransaction } = req.body;
 
     if (!type || !espaceType || !methode) {
       return res.status(400).json({ message: 'Type d\'abonnement, espace et méthode de paiement sont obligatoires.' });
@@ -130,7 +131,7 @@ const createPaiementPro = async (req, res) => {
 
     // Le champ propriétaire varie selon l'espace (proprietaire pour Boutique/Restaurant/Hotel, utilisateur pour Livreur)
     const champProprietaire = ['livraison', 'livraison_individuel'].includes(espaceType) ? 'utilisateur' : 'proprietaire';
-    const espace = await Modele.findOne({ [champProprietaire]: req.user._id });
+    const espace = await Modele.findOne({ [champProprietaire]: req.user._id, ...(espaceId && mongoose.Types.ObjectId.isValid(espaceId) ? { _id: espaceId } : {}) });
     if (!espace) {
       return res.status(404).json({ message: "Vous n'avez pas encore activé cet espace." });
     }
@@ -158,6 +159,12 @@ const createPaiementPro = async (req, res) => {
     res.status(201).json(paiement);
   } catch (error) {
     console.error(error);
+    if (/FEDAPAY_SECRET_KEY/.test(error?.message || '')) {
+      return res.status(503).json({ message: "Le paiement en ligne n'est pas encore configuré sur le serveur (clé FedaPay manquante)." });
+    }
+    if (error?.name && /FedaPay|ApiConnection|Authentication|InvalidRequest/i.test(`${error.name} ${error.constructor?.name}`)) {
+      return res.status(502).json({ message: "Le service de paiement n'a pas répondu correctement. Réessayez dans un instant." });
+    }
     res.status(500).json({ message: 'Erreur serveur.' });
   }
 };

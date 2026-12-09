@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, MapPin, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { AnnonceCard, BusinessCard, FeaturedCard, RestaurantCard, HotelCard, CourierCard, ProductCard } from '../components/cards';
 import { FavoriteButton } from '../components/FavoriteButton';
-import { Input } from '../components/primitives';
+import { HeroCarousel, type HeroSlide } from '../components/HeroCarousel';
 import type { MediaItem } from '../components/media/MediaCarousel';
 import { API_BASE } from '../services/apiConfig';
 import { appPath } from '../utils/navigation';
@@ -17,20 +17,26 @@ function Rail({title,children,action='Voir tout',empty=false,href='/recherche'}:
 }
 
 export function Home(){
- const [data,setData]=useState<any>(null),[error,setError]=useState(''),[query,setQuery]=useState('');
+ const [data,setData]=useState<any>(null),[error,setError]=useState('');
  useEffect(()=>{fetch(`${API_BASE}/api/discovery/home`).then(r=>r.json().then(b=>{if(!r.ok)throw new Error(b.message||'Découverte indisponible.');return b})).then(setData).catch(e=>{setError(e.message);setData({featured:[],rails:{}})});},[]);
  const featured=useMemo(()=>data?.featured||[],[data]);const rails=data?.rails||{};
+ const slides=useMemo<HeroSlide[]>(()=>{
+  const fromData:HeroSlide[]=featured.filter((x:any)=>x?._id&&(x.photoHero||x.photos?.[0]||x.logo)).slice(0,5).map((x:any)=>({id:`f-${x._id}`,kicker:x.entityType==='restaurant'?'Restaurant':x.entityType==='hotel'?'Hôtel':'Boutique',title:x.nom||x.titre||'À la une',text:x.slogan||x.description||'',image:x.photoHero||x.photos?.[0]||x.logo,href:`/${x.entityType==='restaurant'?'restaurant':x.entityType==='hotel'?'hotel':'boutique'}/${x._id}`}));
+  return [...fromData,
+   {id:'brand-annonce',kicker:'Annonces',title:'Publiez une annonce en quelques minutes',text:'Vendez, louez ou proposez un service près de chez vous.',href:'/publier-annonce',cta:'Déposer une annonce'},
+   {id:'brand-pro',kicker:'Professionnels',title:'Ouvrez votre vitrine sur Loka',text:'Boutique, restaurant, hôtel ou livraison : un espace personnel, visible de tous.',href:'/mon-espace',cta:'Créer mon espace'}];
+ },[featured]);
  const card=(x:any,i:number)=>{
   const type=x.entityType;
   const href=type==='boutique'?`/boutique/${x._id}`:type==='restaurant'?`/restaurant/${x._id}`:type==='hotel'?`/hotel/${x._id}`:type==='livreur'?`/livreur/${x._id}`:`/recherche?q=${encodeURIComponent(x.nom||'')}`;
-  const common:any={key:String(x._id||i),title:x.nom||x.titre||'Activité locale',subtitle:x.slogan||x.description||'',description:x.description||'',media:[img(x,'','')],location:location(x),rating:x.noteMoyenne||0,reviewCount:x.nombreAvis||0,action:{label:'Voir'},href,signatureColor:x.couleurPrincipale||'#0A84FF',children:['boutique','restaurant','hotel','livreur'].includes(type)?<FavoriteButton type={type} targetId={String(x._id)}/>:undefined};
+  const common:any={key:String(x._id||i),title:x.nom||x.titre||'Activité locale',subtitle:x.slogan||x.description||'',description:x.description||'',media:[img(x,'','')],location:location(x),rating:x.noteMoyenne||0,reviewCount:x.nombreAvis||0,href,signatureColor:x.couleurPrincipale||'#007AFF',children:['boutique','restaurant','hotel','livreur'].includes(type)?<FavoriteButton type={type} targetId={String(x._id)}/>:undefined};
   if(type==='restaurant')return <RestaurantCard {...common} cuisine={x.cuisine||x.typeCuisine||'Restaurant'}/>;
   if(type==='hotel')return <HotelCard {...common} category="Hébergement"/>;
   if(type==='livreur')return <CourierCard {...common} transport={x.moyenTransport||'Livraison'} available={x.disponibilite==='en_ligne'}/>;
   return <BusinessCard {...common} category="Boutique"/>;
  };
- return <div className="home-page"><section className="home-hero"><div className="hero-copy"><span className="hero-kicker"><Sparkles size={14}/> Découvrir près de vous</span><h2>Ce que vous cherchez, <em>près de vous.</em></h2><p>Découvrez des boutiques, restaurants, hôtels, livreurs et annonces locales, puis passez directement à l'action.</p><div className="hero-search"><Search size={19}/><Input aria-label="Rechercher" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Que recherchez-vous ?"/><button className="button" type="button" onClick={()=>window.location.assign(appPath(`/recherche?q=${encodeURIComponent(query)}`))}>Rechercher</button></div><div className="hero-location"><MapPin size={15}/> Localisation selon votre contexte <button type="button">Changer</button></div></div></section>{error&&<div className="commerce-inline-state error">{error}</div>}{!data?<div className="commerce-empty"><span className="section-eyebrow">Découverte</span><h3>Chargement des activités…</h3></div>:<>
-  <Rail title="À découvrir" empty={!featured.length}>{featured.map((x:any,i:number)=><FeaturedCard key={x._id||i} title={x.nom||x.titre} subtitle={x.description||''} description={x.description||''} media={[img(x,'','')]} location={location(x)} rating={x.noteMoyenne||0} reviewCount={x.nombreAvis||0} badge={x.abonnementPro?.actif?'Business':'Pro'} action={{label:'Voir la vitrine'}} signatureColor={x.couleurPrincipale||'#0A84FF'} href={`${x.entityType==='boutique'?'/boutique':x.entityType==='restaurant'?'/restaurant':'/hotel'}/${x._id}`} children={<FavoriteButton type={x.entityType} targetId={String(x._id)}/>}/>)}</Rail>
+ return <div className="home-page"><HeroCarousel slides={slides}/>{error&&<div className="commerce-inline-state error">{error}</div>}{!data?<div className="commerce-empty"><span className="section-eyebrow">Découverte</span><h3>Chargement des activités…</h3></div>:<>
+  <Rail title="À découvrir" empty={!featured.length}>{featured.map((x:any,i:number)=><FeaturedCard key={x._id||i} title={x.nom||x.titre} subtitle={x.description||''} description={x.description||''} media={[img(x,'','')]} location={location(x)} rating={x.noteMoyenne||0} reviewCount={x.nombreAvis||0} badge={x.abonnementPro?.actif?'Business':'Pro'} signatureColor={x.couleurPrincipale||'#007AFF'} href={`${x.entityType==='boutique'?'/boutique':x.entityType==='restaurant'?'/restaurant':'/hotel'}/${x._id}`} children={<FavoriteButton type={x.entityType} targetId={String(x._id)}/>}/>)}</Rail>
   <Rail title="Restaurants" href="/annuaire/restaurants" empty={!(rails.restaurants||[]).length}>{(rails.restaurants||[]).slice(0,6).map((x:any,i:number)=>card({...x,entityType:'restaurant'},i))}</Rail>
   <Rail title="Boutiques" href="/annuaire/boutiques" empty={!(rails.boutiques||[]).length}>{(rails.boutiques||[]).slice(0,6).map((x:any,i:number)=>card({...x,entityType:'boutique'},i))}</Rail>
   <Rail title="Hôtels et hébergements" href="/annuaire/hotels" empty={!(rails.hotels||[]).length}>{(rails.hotels||[]).slice(0,6).map((x:any,i:number)=>card({...x,entityType:'hotel'},i))}</Rail>

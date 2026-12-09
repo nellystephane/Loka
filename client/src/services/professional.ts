@@ -1,5 +1,5 @@
-import { API_BASE } from './apiConfig';
-const req=async<T>(path:string,token:string,options:RequestInit={})=>{const r=await fetch(`${API_BASE}${path}`,{...options,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`,...(options.headers||{})}});const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(b.message||'Impossible de communiquer avec Loka.');return b as T};
+import { API_BASE, httpErrorMessage } from './apiConfig';
+const req=async<T>(path:string,token:string,options:RequestInit={})=>{const r=await fetch(`${API_BASE}${path}`,{...options,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`,...(options.headers||{})}});const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(httpErrorMessage(r.status,b,'Impossible de communiquer avec Loka.'));return b as T};
 export const getProfessionalOrders=(token:string)=>Promise.allSettled([req<any[]>('/api/commandes/recues',token),req<any[]>('/api/commandes-restaurant/recues',token)]).then(([b,r])=>({boutique:b.status==='fulfilled'?b.value:[],restaurant:r.status==='fulfilled'?r.value:[]}));
 export const getProfessionalFinance=(token:string)=>req<any>('/api/finances/moi',token);
 export const getPayoutConfig=(token:string)=>req<any>('/api/payouts/configuration',token);

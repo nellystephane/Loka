@@ -1,4 +1,4 @@
-import { appPath } from '../../utils/navigation';
+import { appPath, navigate } from '../../utils/navigation';
 import { useEffect, useState } from 'react';
 import { addToCart } from '../../services/commerce';
 import { Check, Minus, Plus, X } from 'lucide-react';
@@ -103,7 +103,7 @@ export function StorefrontProductQuickView({
           {!preview && <div className="product-quickview-actions">
             {product.produitId&&<FavoriteButton type="produit" targetId={product.produitId} className="product-quickview-favorite"/>}
             <div className="product-quickview-cart"><button type="button" aria-label="Diminuer" disabled={!canCart} onClick={() => setQuantity(Math.max(1, quantity - 1))}><Minus size={15} /></button><span>{quantity}</span><button type="button" aria-label="Augmenter" disabled={!canCart} onClick={() => setQuantity(quantity + 1)}><Plus size={15} /></button></div>
-            <button className="product-quickview-primary" disabled={!canCart} onClick={add}><Check size={17} /> {canCart ? 'Ajouter au panier' : 'Informations uniquement'}</button>{product.commerceType==='restaurant' && canCart && <button className="button button-secondary" onClick={() => { add(); window.location.assign(appPath('/checkout')); }}>Commander maintenant</button>}
+            <button className="product-quickview-primary" disabled={!canCart} onClick={add}><Check size={17} /> {canCart ? 'Ajouter au panier' : 'Informations uniquement'}</button>{product.commerceType==='restaurant' && canCart && <button className="button button-secondary" onClick={() => { add(); navigate(appPath('/checkout')); }}>Commander maintenant</button>}
           </div>}
         </div>
       </section>

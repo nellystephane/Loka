@@ -5,6 +5,7 @@ import { AnnonceDetail } from './pages/public/AnnonceDetail';
 import { PublicStorefront } from './pages/public/PublicStorefront';
 import { Messages } from './pages/messages/Messages';
 import { PageTransition } from './components/motion/PageTransition';
+import { currentPath, useLocationKey } from './utils/navigation';
 import { Cart } from './pages/commerce/Cart';
 import { Checkout } from './pages/commerce/Checkout';
 import { Order } from './pages/commerce/Order';
@@ -17,7 +18,7 @@ import { RestaurantDeliveryManager } from './pages/delivery/RestaurantDeliveryMa
 import { RestaurantReservation } from './pages/restaurant/RestaurantReservation';
 import { RestaurantReservationManager } from './pages/restaurant/RestaurantReservationManager';
 import { StorefrontBuilder } from './pages/pro/StorefrontBuilder';
-import { BoutiqueCatalogManager } from './pages/pro/BoutiqueCatalogManager';
+import { CatalogManager } from './pages/pro/CatalogManager';
 import { HotelDashboard } from './pages/pro/HotelDashboard';
 import { PublicProduct } from './pages/public/PublicProduct';
 import { HotelBooking } from './pages/hotel/HotelBooking';
@@ -43,7 +44,8 @@ import { ResetPasswordPage, ResendVerificationPage, VerifyEmailPage } from './pa
 import { appPath } from './utils/navigation';
 
 export function Router(){
- const path=window.location.pathname.replace(/^\/Loka(?=\/|$)/, '') || '/';
+ const locationKey=useLocationKey();
+ const path=currentPath();
  let page;
  if(path==='/mot-de-passe-oublie') page = <ForgotPasswordPage/>;
  else if(path==='/verification-email') page = <VerifyEmailPage/>;
@@ -79,7 +81,7 @@ export function Router(){
  else if(path==='/pro/livraisons/restaurant') page = <RestaurantDeliveryManager/>;
  else if(path==='/pro/reservations') page = <RestaurantReservationManager/>;
  else if(path==='/pro/vitrine') page = <StorefrontBuilder/>;
- else if(path==='/pro/catalogue') page = <BoutiqueCatalogManager/>;
+ else if(path==='/pro/catalogue') page = <CatalogManager/>;
  else if(path==='/pro/hotel') page = <HotelDashboard/>;
  else if(/^\/restaurant\/[^/]+\/reserver$/.test(path)) page = <RestaurantReservation/>;
  else if(/^\/hotel\/[^/]+\/reserver$/.test(path)) page = <HotelBooking/>;
@@ -97,5 +99,5 @@ export function Router(){
  else if(/^\/restaurant\/[^/]+$/.test(path)) page = <PublicStorefront type="restaurant" spaceId={path.split('/')[2]}/>;
  else if(/^\/hotel\/[^/]+$/.test(path)) page = <PublicStorefront type="hotel" spaceId={path.split('/')[2]}/>;
  else page = <Home/>;
- return <PageTransition key={path}>{page}</PageTransition>;
+ return <PageTransition key={locationKey}>{page}</PageTransition>;
 }

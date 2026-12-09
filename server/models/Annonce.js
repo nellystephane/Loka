@@ -50,7 +50,7 @@ const annonceSchema = new mongoose.Schema({
   },
   type: {
     type: String,
-    enum: ['service', 'vente', 'autre'],
+    enum: ['service', 'vente', 'location', 'emploi', 'autre'],
     default: 'service'
   },
 

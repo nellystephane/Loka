@@ -156,6 +156,12 @@ app.use('/api/remboursements', remboursementRoutes);
 app.use('/api/verifications', verificationRoutes);
 app.use('/api/restaurants', restaurantReservationRoutes);
 app.use('/api/presences-professionnelles', presenceProfessionnelleRoutes);
+// Routes précédemment déclarées uniquement dans routes/index.js (non utilisé) :
+// le front les appelle, elles doivent donc être montées ici.
+app.use('/api/catalogue-boutique', require('./routes/catalogueBoutiqueRoutes'));
+app.use('/api/finances', require('./routes/financeRoutes'));
+app.use('/api/recherche', require('./routes/rechercheRoutes'));
+app.use('/api/unites-hebergement', require('./routes/uniteHebergementRoutes'));
 
 // ─── Route d'accueil ───
 app.get('/api', (req, res) => {

@@ -21,6 +21,13 @@ const marquerAnnoncesExpirees = async (filtre = {}) => {
 
 // ─── Créer une annonce ───
 // POST /api/annonces
+// Le formulaire historique envoie « bien » pour un bien à vendre.
+const normaliserTypeAnnonce = (valeur) => {
+  const v = String(valeur || '').toLowerCase();
+  if (v === 'bien') return 'vente';
+  return ['service', 'vente', 'location', 'emploi', 'autre'].includes(v) ? v : 'service';
+};
+
 const createAnnonce = async (req, res) => {
   try {
     const {
@@ -65,7 +72,7 @@ const createAnnonce = async (req, res) => {
       description,
       categorie,
       sousCategorie: sousCategorie || '',
-      type: type || 'service',
+      type: normaliserTypeAnnonce(type),
       prix: {
         montant: prix?.montant || 0,
         estNegociable: prix?.estNegociable !== undefined ? prix.estNegociable : true,
@@ -100,7 +107,7 @@ const getAnnonces = async (req, res) => {
     const filtre = { statut: 'actif' };
 
     if (categorie) filtre.categorie = categorie;
-    if (type) filtre.type = type;
+    if (type) filtre.type = normaliserTypeAnnonce(type);
     if (ville) filtre['localisation.ville'] = { $regex: ville, $options: 'i' };
     if (q) filtre.$text = { $search: q };
     if (prixMin || prixMax) {

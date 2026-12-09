@@ -1,6 +1,6 @@
 :root{
  --pc-bg:#F2F3F7; --pc-surface:#FFFFFF; --pc-surface-2:#F7F7FA; --pc-ink:#1C1C1E; --pc-mid:#3C3C43; --pc-soft:#8E8E93;
- --pc-blue:#0A84FF; --pc-green:#30D158; --pc-amber:#FF9F0A; --pc-red:#FF453A;
+ --pc-blue:#007AFF; --pc-green:#30D158; --pc-amber:#FF9F0A; --pc-red:#FF453A;
  --pc-sidebar:#17181B; --pc-sidebar-text:#F5F5F7; --pc-border:rgba(28,28,30,.08);
  --pc-radius-sm:10px; --pc-radius-md:16px; --pc-radius-lg:22px;
  --pc-shadow-sm:0 4px 18px rgba(28,28,30,.05); --pc-shadow-md:0 12px 34px rgba(28,28,30,.08);

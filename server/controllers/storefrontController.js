@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const StorefrontConfig = require('../models/StorefrontConfig');
 const Boutique = require('../models/Boutique');
 const Restaurant = require('../models/Restaurant');
@@ -77,11 +78,14 @@ const publicBySpace = async (req,res)=>{
   try{
     const aliases={boutique:'vente',restaurant:'restauration',hotel:'hotel'};
     const espaceType=aliases[req.params.type]||req.params.type;
-    const cfg=await StorefrontConfig.findOne({espaceType,espaceId:req.params.id,publie:true}).lean();
-    if(!cfg) return res.status(404).json({message:'Vitrine non publiée pour cet espace.'});
     const Model=MODELES[espaceType]; if(!Model) return res.status(404).json({message:'Espace introuvable.'});
+    if(!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(404).json({message:'Espace introuvable.'});
     const espace=await Model.findById(req.params.id).lean();
     if(!espace || espace.statut==='suspendue') return res.status(404).json({message:'Vitrine indisponible.'});
+    // Une vitrine par défaut est toujours disponible : le visiteur qui ouvre une card voit
+    // l'espace du professionnel même sans personnalisation publiée.
+    const publiee=await StorefrontConfig.findOne({espaceType,espaceId:req.params.id,publie:true}).lean();
+    const cfg=publiee||{espaceType,espaceId:espace._id,template:null,accent:espace.couleurPrincipale||null,publie:false,parDefaut:true};
     let donnees={...espace};
     if(espaceType==='restauration'){
       const Plat=require('../models/Plat');

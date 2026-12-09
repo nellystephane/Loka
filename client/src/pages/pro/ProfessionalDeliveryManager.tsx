@@ -1,4 +1,4 @@
-import { appPath } from '../../utils/navigation';
+import { appPath, navigate } from '../../utils/navigation';
 import { API_BASE } from '../../services/apiConfig';
 import { useEffect, useState } from 'react';
 import { Bike, Check, Clock3, MapPin, RefreshCw, Truck, WalletCards, UserPlus, Power, Save } from 'lucide-react';
@@ -132,7 +132,7 @@ export function ProfessionalDeliveryManager(){
   }
   async function take(id:string){
     if(!token)return;
-    try{await acceptDelivery(id,token);await load();location.href=appPath(`/livraison/${id}`);}
+    try{await acceptDelivery(id,token);await load();navigate(appPath(`/livraison/${id}`));}
     catch(e){setError(e instanceof Error?e.message:'Cette demande n’est plus disponible.');}
   }
 

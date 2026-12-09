@@ -63,14 +63,14 @@ test('chantier 11: les actions favoris sont reliées aux fiches publiques et aux
   const directory = read('client/src/pages/public/Directory.tsx');
   const announcement = read('client/src/pages/public/AnnonceDetail.tsx');
   const product = read('client/src/pages/public/PublicProduct.tsx');
-  const storefront = read('client/src/pages/public/PublicStorefront.tsx');
+  const storefront = read('client/src/pages/public/PublicStorefront.tsx') + read('client/src/components/storefront/StorefrontRenderer.tsx');
   assert.match(button, /setFavorite\(/);
   assert.match(directory, /FavoriteButton/);
   assert.match(directory, /'\/livreur\/'/);
   assert.match(directory, /'\/agence\/'/);
   assert.match(announcement, /FavoriteButton type="annonce"/);
   assert.match(product, /FavoriteButton type="produit"/);
-  assert.match(storefront, /FavoriteButton type=\{resolved\}/);
+  assert.match(storefront, /FavoriteButton type=\{type\}/);
 });
 
 
@@ -161,7 +161,7 @@ test('chantier 11 complément: les paramètres frontend sont différenciés pour
 
 
 test('chantier 11 complément: les informations métier enregistrées alimentent les vitrines et profils publics', () => {
-  const storefront = read('client/src/pages/public/PublicStorefront.tsx');
+  const storefront = read('client/src/pages/public/PublicStorefront.tsx') + read('client/src/components/storefront/StorefrontRenderer.tsx');
   const courier = read('client/src/pages/public/PublicDeliveryProfile.tsx');
   const agency = read('server/controllers/agenceLivraisonController.js');
   assert.match(storefront, /Informations pratiques/);
@@ -202,7 +202,7 @@ test('chantier 11 complément: les favoris ne peuvent cibler que des contenus pu
 
 test('chantier 11 complément: les vitrines formatent les horaires par métier sans tenter de rendre un objet React brut', () => {
   const renderer = read('client/src/components/storefront/StorefrontRenderer.tsx');
-  const storefront = read('client/src/pages/public/PublicStorefront.tsx');
+  const storefront = read('client/src/pages/public/PublicStorefront.tsx') + read('client/src/components/storefront/StorefrontRenderer.tsx');
   assert.match(renderer, /function formatStoreHours/);
   assert.match(renderer, /Array\.isArray\(value\)/);
   assert.match(renderer, /Arrivée \$\{value\.checkIn/);

@@ -1,4 +1,4 @@
-import { API_BASE } from './apiConfig';
+import { API_BASE, httpErrorMessage } from './apiConfig';
 export type FavoriteType = 'annonce' | 'produit' | 'boutique' | 'restaurant' | 'hotel' | 'livreur' | 'agence';
 export type FavoriteItem = { id:string; type:FavoriteType; cibleId:string; titre:string; description:string; image:string; href:string; lieu?:string; indisponible:boolean; prix?:number|null; createdAt:string };
 export type GuestFavorite = { type:FavoriteType; cibleId:string; savedAt:string };
@@ -8,7 +8,7 @@ const hrefFor=(type:FavoriteType,id:string)=>({annonce:`/annonce/${id}`,produit:
 async function request<T>(path:string, token:string, options:RequestInit={}) {
   const response=await fetch(`${API_BASE}${path}`,{...options,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json',...(options.headers||{})}});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.message||'Impossible de communiquer avec Loka.');
+  if(!response.ok)throw new Error(httpErrorMessage(response.status,data,'Impossible de communiquer avec Loka.'));
   return data as T;
 }
 export function getGuestFavorites():GuestFavorite[]{

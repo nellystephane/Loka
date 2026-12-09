@@ -3,6 +3,7 @@ import { ShareButton } from '../../components/share/ShareButton';
 import { MediaCarousel } from '../../components/media/MediaCarousel';
 import { Button } from '../../components/primitives';
 import type { MediaItem } from '../../components/media/MediaCarousel';
+import { appPath, navigate } from '../../utils/navigation';
 
 type Props = { title:string; subtitle:string; description:string; location:string; media:MediaItem[]; rating?:number; reviews?:number; price?:string; kind:string };
 
@@ -18,7 +19,7 @@ export function PublicDetail({title,subtitle,description,location,media,rating,r
         {price && <div className="detail-price">{price}</div>}
         <div className="detail-location"><MapPin size={17}/><span>{location}<small>Voir sur la carte</small></span></div>
         <p className="detail-description">{description}</p>
-        <div className="detail-primary-actions"><Button onClick={()=>kind==='Produit' ? window.location.assign('/panier') : undefined}>{actionLabel}</Button><Button variant="secondary"><MessageCircle size={17}/> Discuter</Button></div>
+        <div className="detail-primary-actions"><Button onClick={()=>kind==='Produit' ? navigate(appPath('/panier')) : undefined}>{actionLabel}</Button><Button variant="secondary"><MessageCircle size={17}/> Discuter</Button></div>
         <div className="detail-trust"><span><Phone size={15}/> Contact direct</span><span><ShoppingBag size={15}/> Parcours Loka</span></div>
       </aside>
     </div>

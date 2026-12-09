@@ -4,21 +4,23 @@ import { AppShell } from './layouts/AppShell';
 import { Router } from './router';
 import './styles/tokens.css';
 import './styles/globals.css';
-import { appPath } from './utils/navigation';
+import './styles/storefront.css';
+import './styles/shell.css';
+import { appPath, navigate } from './utils/navigation';
 
-// GitHub Pages sert l'application sous /Loka/. Les liens internes absolus
-// (href="/…") doivent conserver ce préfixe, sans toucher aux API ni aux liens externes.
+// Navigation interne sans rechargement : tout lien interne (href="/…" ou "/Loka/…") passe par
+// l'historique du navigateur. Les liens externes, téléchargements, nouveaux onglets et ancres sont laissés au navigateur.
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const target = event.target as HTMLElement | null;
   const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
-  if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+  if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
   const raw = anchor.getAttribute('href') || '';
-  if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/Loka/')) return;
+  if (!raw.startsWith('/') || raw.startsWith('//')) return;
   const deployedUnderLoka = window.location.pathname === '/Loka' || window.location.pathname.startsWith('/Loka/');
-  if (!deployedUnderLoka) return;
+  const destination = deployedUnderLoka && !raw.startsWith('/Loka/') && raw !== '/Loka' ? `/Loka${raw}` : raw;
   event.preventDefault();
-  window.location.assign(`/Loka${raw}`);
+  navigate(destination);
 }, true);
 
 // Une réponse 401 sur une requête authentifiée invalide la session locale :

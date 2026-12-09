@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {
+  getMesProduits,
   createProduit,
   updateProduit,
   deleteProduit,
@@ -11,6 +12,7 @@ const {
 const auth = require('../middleware/auth');
 
 // ─── Routes publiques ───
+router.get('/moi', auth, getMesProduits);
 router.get('/', getProduits);
 router.get('/:id/checkout', getProduitCheckoutData);
 router.get('/:id', getProduitById);

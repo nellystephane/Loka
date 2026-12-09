@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent, type ChangeEvent, type InputHTMLAttributes } from 'react';
 import { appPath } from '../utils/navigation';
+import { API_BASE } from '../services/apiConfig';
 import { getGuestFavorites, mergeGuestFavorites } from '../services/favorites';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, MapPin, ShieldCheck, Sparkles, UserRound, type LucideIcon } from 'lucide-react';
 
-const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || 'https://proxiconnect.onrender.com').replace(/\/$/, '');
 const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || '';
 declare global { interface Window { google?: { accounts?: { id?: { initialize: (config: {client_id:string;callback:(response:{credential?:string})=>void})=>void; renderButton:(element:HTMLElement,options:Record<string,unknown>)=>void; cancel:()=>void } } } } }
 type AuthUser = { token: string; [key: string]: unknown };

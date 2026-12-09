@@ -120,4 +120,17 @@ const getChambres = async (req, res) => {
   }
 };
 
-module.exports = { createChambre, updateChambre, deleteChambre, getChambres };
+// ─── Mes chambres (tous statuts, propriétaire uniquement) ───
+// GET /api/chambres/moi
+const getMesChambres = async (req, res) => {
+  try {
+    const chambres = await Chambre.find({ createur: req.user._id }).sort({ createdAt: -1 });
+    res.json({ chambres });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Impossible de charger vos chambres.' });
+  }
+};
+
+module.exports = {
+  getMesChambres, createChambre, updateChambre, deleteChambre, getChambres };

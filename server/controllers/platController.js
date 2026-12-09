@@ -128,4 +128,17 @@ const getPlats = async (req, res) => {
   }
 };
 
-module.exports = { createPlat, updatePlat, deletePlat, getPlats, getPlatCheckoutData };
+// ─── Mes plats (tous statuts, propriétaire uniquement) ───
+// GET /api/plats/moi
+const getMesPlats = async (req, res) => {
+  try {
+    const plats = await Plat.find({ createur: req.user._id }).sort({ createdAt: -1 });
+    res.json({ plats });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Impossible de charger votre carte.' });
+  }
+};
+
+module.exports = {
+  getMesPlats, createPlat, updatePlat, deletePlat, getPlats, getPlatCheckoutData };
